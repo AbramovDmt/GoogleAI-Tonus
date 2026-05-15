@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тонус — Студия коррекции тела</title>
+    <style>
+        :root {
+            --brand-blue: #F0F9FF;
+            --brand-primary: #0369A1;
+            --brand-primary-dark: #075985;
+            --brand-beige: #FDFCFB;
+            --brand-dark: #0F172A;
+            --brand-mint: #2DD4BF;
+            --text-slate-500: #64748b;
+            --text-slate-400: #94a3b8;
+            --shadow: 0 10px 40px -15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--brand-beige);
+            color: var(--brand-dark);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--brand-blue);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-text h1 {
+            color: var(--brand-primary);
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 9px;
+            color: var(--text-slate-400);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            nav {
+                display: flex;
+                gap: 32px;
+            }
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--brand-dark);
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--brand-mint);
+        }
+
+        .btn-call {
+            background: var(--brand-primary);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-call:hover {
+            background: var(--brand-primary-dark);
+            box-shadow: 0 10px 20px rgba(3, 105, 161, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 100px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1.2fr 0.8fr;
+            }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid var(--brand-blue);
+            margin-bottom: 32px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--brand-primary);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            line-height: 1.1;
+            margin-bottom: 32px;
+            font-weight: 800;
+            color: var(--brand-dark);
+        }
+
+        @media (min-width: 768px) {
+            .hero h1 { font-size: 64px; }
+        }
+
+        .hero h1 span {
+            color: var(--brand-primary);
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-slate-500);
+            margin-bottom: 40px;
+            max-w: 500px;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-btns { flex-direction: row; }
+        }
+
+        .btn-main {
+            background: var(--brand-primary);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .btn-sec {
+            background: white;
+            color: var(--brand-dark);
+            padding: 20px 40px;
+            border-radius: 50px;
+            border: 2px solid var(--brand-blue);
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .hero-img {
+            display: none;
+            position: relative;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-img { display: block; }
+        }
+
+        .hero-img img {
+            width: 100%;
+            border-radius: 60px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+        }
+
+        .promo-card {
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            max-width: 280px;
+        }
+
+        /* Services */
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--brand-primary);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .services-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 40px;
+            overflow: hidden;
+            border: 1px solid var(--brand-blue);
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 40px 80px rgba(3, 105, 161, 0.1);
+        }
+
+        .service-img {
+            height: 300px;
+            position: relative;
+        }
+
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-info {
+            padding: 30px;
+        }
+
+        .service-info h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .service-info p {
+            font-size: 14px;
+            color: var(--text-slate-500);
+            font-weight: 500;
+        }
+
+        /* Test Section */
+        .test-section {
+            padding: 100px 0;
+            background: rgba(3, 105, 161, 0.05);
+        }
+
+        .test-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.05);
+            border: 1px solid var(--brand-blue);
+        }
+
+        @media (min-width: 768px) {
+            .test-wrap { padding: 60px; }
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .test-q-num {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--brand-mint);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .test-q-text {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .options-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .option-btn {
+            background: rgba(240, 249, 255, 0.5);
+            border: none;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .option-btn:hover {
+            background: var(--brand-primary);
+            color: white;
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(3, 105, 161, 0.2);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--brand-blue);
+            border-radius: 10px;
+            margin-top: 40px;
+            overflow: hidden;
+        }
+
+        .progress-inner {
+            height: 100%;
+            background: var(--brand-primary);
+            width: 0;
+            transition: width 0.5s;
+        }
+
+        /* Form */
+        .test-form {
+            text-align: center;
+        }
+
+        .test-form input {
+            width: 100%;
+            padding: 18px 24px;
+            border-radius: 20px;
+            border: none;
+            background: var(--brand-blue);
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .test-form input:focus {
+            box-shadow: 0 0 0 2px var(--brand-primary);
+        }
+
+        /* Equipment */
+        .equipment-section {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .eq-grid {
+            display: grid;
+            gap: 80px;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .eq-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .eq-cards {
+            display: grid;
+            gap: 24px;
+        }
+
+        .eq-card {
+            display: flex;
+            gap: 24px;
+            background: rgba(240, 249, 255, 0.6);
+            padding: 24px;
+            border-radius: 32px;
+            align-items: center;
+            border: 1px solid rgba(3, 105, 161, 0.05);
+        }
+
+        .eq-card img {
+            width: 140px;
+            height: 140px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .eq-card h4 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .eq-card p {
+            font-size: 14px;
+            color: var(--text-slate-500);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--brand-dark);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            color: #94a3b8;
+            max-width: 400px;
+            margin: 0 auto 40px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 40px;
+            font-size: 10px;
+            color: #475569;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-body {
+            background: white;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 40px;
+            padding: 50px;
+            position: relative;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+        }
+
+        .btn-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-slate-400);
+        }
+
+        /* Utility */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .mb-20 { margin-bottom: 80px; }
+        
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo-wrap">
+                <svg width="48" height="48" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M100 20 A80 80 0 0 0 40 160" fill="none" stroke="#0369A1" stroke-width="15" stroke-linecap="round"/>
+                    <path d="M70 60 Q90 40 110 60 Q130 80 120 120 Q110 140 100 140 Q90 140 80 120 Q70 80 70 60" fill="none" stroke="#0F172A" stroke-width="4"/>
+                    <circle cx="100" cy="70" r="3" fill="#2DD4BF" /><circle cx="100" cy="85" r="3" fill="#2DD4BF" /><circle cx="100" cy="100" r="3" fill="#2DD4BF" />
+                </svg>
+                <div class="logo-text">
+                    <h1>Тонус</h1>
+                    <p>оздоровительная студия</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#services">Услуги</a>
+                <a href="#test">Диагностика</a>
+                <a href="#equipment">Оборудование</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <div style="display: none; text-align: right;" class="desktop-phone">
+                    <a href="tel:+79991234567" style="display: block; font-weight: 800; font-size: 14px; text-decoration: none; color: inherit;">+7 (999) 123-45-67</a>
+                    <p style="font-size: 10px; color: var(--text-slate-400);">Дмитров, ул. Белоброва, 7</p>
+                </div>
+                <button class="btn-call" onclick="openModal()">Заказать звонок</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="badge">
+                    <span style="width: 8px; height: 8px; background: var(--brand-mint); border-radius: 50%; display: block;"></span>
+                    Дмитров • Медицинская коррекция
+                </div>
+                <h1>Верните легкость <br><span>движений</span> <br>и здоровье телу</h1>
+                <p>Инновационная коррекция осанки и лечение суставов на высокотехнологичном оборудовании в центре Дмитрова.</p>
+                <div class="hero-btns">
+                    <a href="#test" class="btn-main">Подобрать программу</a>
+                    <button class="btn-sec" onclick="openModal()">Консультация</button>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1200" alt="Студия">
+                <div class="promo-card">
+                    <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 12px;">
+                        <div style="background: var(--brand-mint); padding: 10px; border-radius: 12px; color: white;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <span style="font-weight: 800; font-size: 18px; line-height: 1.2;">Первый сеанс <br><span style="color: var(--brand-primary)">со скидкой 50%</span></span>
+                    </div>
+                    <p style="font-size: 13px; font-weight: 600; color: var(--text-slate-500);">Только при записи через онлайн-тест до конца недели</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="padding: 120px 0;">
+        <div class="container">
+            <div class="section-title">
+                <span class="section-label">Направления</span>
+                <h2>Комплексная забота</h2>
+            </div>
+            <div class="services-grid" id="services-grid">
+                <!-- JS Inject -->
+            </div>
+        </div>
+    </section>
+
+    <section id="test" class="test-section">
+        <div class="container">
+            <div class="section-title">
+                <span class="section-label">Диагностика</span>
+                <h2>Индивидуальный тест</h2>
+                <p style="margin-top: 20px; max-width: 600px; margin-left: auto; margin-right: auto; color: var(--text-slate-500); font-weight: 500;">Ответьте на несколько вопросов, чтобы мы могли подобрать программу и рассчитать стоимость.</p>
+            </div>
+            <div class="test-wrap" id="test-wrap">
+                <!-- JS Inject -->
+            </div>
+        </div>
+    </section>
+
+    <section id="equipment" class="equipment-section">
+        <div class="container">
+            <div class="eq-grid">
+                <div class="eq-cards" id="eq-cards">
+                    <!-- JS Inject -->
+                </div>
+                <div>
+                    <span class="section-label">Технологии здоровья</span>
+                    <h2 style="font-size: 42px; font-weight: 800; line-height: 1.1; margin-bottom: 40px;">Наше оборудование</h2>
+                    <div style="display: grid; gap: 24px; margin-bottom: 50px;">
+                        <div style="display: flex; gap: 16px;">
+                            <div style="background: var(--brand-mint); min-width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <p style="font-weight: 600; color: var(--text-slate-500);">Профессиональные тренажеры для безопасной реабилитации</p>
+                        </div>
+                        <div style="display: flex; gap: 16px;">
+                            <div style="background: var(--brand-mint); min-width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <p style="font-weight: 600; color: var(--text-slate-500);">Индивидуальная настройка параметров под каждого клиента</p>
+                        </div>
+                    </div>
+                    <button class="btn-main" style="width: 100%;" onclick="openModal()">Записаться на диагностику</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <div class="container">
+            <h2>Тонус</h2>
+            <p>Студия коррекции спины и оздоровления. Профессиональный подход к вашему здоровью.</p>
+            <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 40px;">
+                <a href="tel:+79991234567" style="color: white; text-decoration: none; font-weight: 700;">+7 (999) 123-45-67</a>
+                <span style="color: rgba(255,255,255,0.2)">|</span>
+                <span style="font-weight: 600;">Дмитров, ул. Белоброва, 7</span>
+            </div>
+            <p class="copyright">© 2024 Студия «Тонус». Все права защищены.</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-body">
+            <button class="btn-close" onclick="closeModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div id="modal-content">
+                <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 12px;">Заказать звонок</h3>
+                <p style="color: var(--text-slate-500); font-size: 14px; margin-bottom: 30px; font-weight: 500;">Мы перезвоним вам в течение 15 минут для консультации.</p>
+                <form onsubmit="handleModalSubmit(event)" id="main-form">
+                    <input type="text" id="m-name" placeholder="Ваше имя" required style="width: 100%; padding: 18px; border-radius: 16px; border: none; background: var(--brand-blue); margin-bottom: 16px; font-weight: 700;">
+                    <input type="tel" id="m-phone" placeholder="Телефон" required style="width: 100%; padding: 18px; border-radius: 16px; border: none; background: var(--brand-blue); margin-bottom: 24px; font-weight: 700;">
+                    <button class="btn-main" style="width: 100%; border: none; cursor: pointer;">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATA
+        const SERVICES = [
+            { title: "Коррекция спины", desc: "Устранение болей и работа с осанкой на оборудовании.", img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=600" },
+            { title: "Тренажер Правило", desc: "Мягкая растяжка связок и проработка глубоких мышц.", img: "https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&q=80&w=600" },
+            { title: "Лимфодренаж", desc: "Улучшение обмена веществ и снятие отечности.", img: "https://images.unsplash.com/photo-1519824141121-99745c502f1f?auto=format&fit=crop&q=80&w=600" },
+            { title: "Здоровые суставы", desc: "Реабилитация и укрепление связочного аппарата.", img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=80&w=600" }
+        ];
+
+        const TEST_QS = [
+            { q: "Что вас беспокоит?", opts: ["Спина/шея", "Суставы", "Отеки", "Профилактика"] },
+            { q: "Как часто возникает дискомфорт?", opts: ["Ежедневно", "Периодически", "Редко", "Не беспокоит"] },
+            { q: "Ваш образ жизни?", opts: ["Сидячий", "Активный", "Малоподвижный", "Тяжелый физ. труд"] }
+        ];
+
+        const EQUIPMENT = [
+            { name: "Правило", desc: "Традиционная система для мягкого растяжения.", img: "https://images.unsplash.com/photo-1540206276207-3f24341d54bc?auto=format&fit=crop&q=80&w=400" },
+            { name: "Вытяжка", desc: "Бережная декомпрессия позвоночника.", img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400" },
+            { name: "Лимфодренаж", desc: "Аппаратный массаж для активации лимфотока.", img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=400" }
+        ];
+
+        // RENDER
+        const sGrid = document.getElementById('services-grid');
+        SERVICES.forEach(s => {
+            sGrid.innerHTML += `
+                <div class="service-card">
+                    <div class="service-img"><img src="${s.img}"></div>
+                    <div class="service-info">
+                        <h3>${s.title}</h3>
+                        <p>${s.desc}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        const eCards = document.getElementById('eq-cards');
+        EQUIPMENT.forEach(e => {
+            eCards.innerHTML += `
+                <div class="eq-card">
+                    <img src="${e.img}">
+                    <div>
+                        <h4>${e.name}</h4>
+                        <p>${e.desc}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        // TEST LOGIC
+        let curStep = 0;
+        let testAnswers = [];
+        const tWrap = document.getElementById('test-wrap');
+
+        function renderTest() {
+            if (curStep < TEST_QS.length) {
+                const q = TEST_QS[curStep];
+                tWrap.innerHTML = `
+                    <div class="test-header">
+                        <div>
+                            <span class="test-q-num">Вопрос ${curStep + 1} из ${TEST_QS.length}</span>
+                            <div class="test-q-text">${q.q}</div>
+                        </div>
+                    </div>
+                    <div class="options-grid">
+                        ${q.opts.map((o, i) => `<button class="option-btn" onclick="answer(${i})">${o}</button>`).join('')}
+                    </div>
+                    <div class="progress-bar"><div class="progress-inner" style="width: ${(curStep / TEST_QS.length) * 100}%"></div></div>
+                `;
+            } else {
+                tWrap.innerHTML = `
+                    <div class="test-form">
+                        <div style="background: rgba(45, 212, 191, 0.1); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--brand-mint); margin: 0 auto 30px;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                        <h3 style="font-size: 32px; font-weight: 800; margin-bottom: 12px;">Тест пройден!</h3>
+                        <p style="color: var(--text-slate-500); margin-bottom: 40px; font-weight: 600;">Оставьте контакты для подбора программы:</p>
+                        <form onsubmit="handleTestFinish(event)" style="max-width: 400px; margin: 0 auto;">
+                            <input type="text" id="t-name" placeholder="Ваше имя" required>
+                            <input type="tel" id="t-phone" placeholder="Ваш телефон" required>
+                            <button class="btn-main" style="width: 100%; border: none; cursor: pointer;">Получить расчет</button>
+                        </form>
+                    </div>
+                `;
+            }
+        }
+
+        renderTest();
+
+        window.answer = (idx) => {
+            testAnswers.push({ q: TEST_QS[curStep].q, a: TEST_QS[curStep].opts[idx] });
+            curStep++;
+            renderTest();
+        };
+
+        // MODAL
+        window.openModal = () => document.getElementById('modal-overlay').classList.add('active');
+        window.closeModal = () => {
+            document.getElementById('modal-overlay').classList.remove('active');
+            document.getElementById('modal-content').innerHTML = `
+                <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 12px;">Заказать звонок</h3>
+                <p style="color: var(--text-slate-500); font-size: 14px; margin-bottom: 30px; font-weight: 500;">Мы перезвоним вам в течение 15 минут для консультации.</p>
+                <form onsubmit="handleModalSubmit(event)" id="main-form">
+                    <input type="text" id="m-name" placeholder="Ваше имя" required style="width: 100%; padding: 18px; border-radius: 16px; border: none; background: var(--brand-blue); margin-bottom: 16px; font-weight: 700;">
+                    <input type="tel" id="m-phone" placeholder="Телефон" required style="width: 100%; padding: 18px; border-radius: 16px; border: none; background: var(--brand-blue); margin-bottom: 24px; font-weight: 700;">
+                    <button class="btn-main" style="width: 100%; border: none; cursor: pointer;">Отправить</button>
+                </form>
+            `;
+        }
+
+        // API
+        async function sendNotify(data) {
+            try {
+                const res = await fetch('/api/notify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                return res.ok;
+            } catch (e) {
+                console.error(e);
+                return false;
+            }
+        }
+
+        window.handleModalSubmit = async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('m-name').value;
+            const phone = document.getElementById('m-phone').value;
+            
+            const ok = await sendNotify({
+                contact: { name, phone, date: 'ASAP', time: 'ASAP' },
+                answers: [{ question: "Тип", answer: "Быстрый звонок" }],
+                score: 0
+            });
+
+            if (ok) {
+                document.getElementById('modal-content').innerHTML = `
+                    <div style="text-align: center; padding: 40px 0;">
+                        <h3 style="font-size: 32px; font-weight: 800; margin-bottom: 16px;">Спасибо!</h3>
+                        <p style="color: var(--text-slate-500); font-weight: 700;">Заявка принята, ожидайте звонка.</p>
+                    </div>
+                `;
+                setTimeout(closeModal, 3000);
+            }
+        };
+
+        window.handleTestFinish = async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('t-name').value;
+            const phone = document.getElementById('t-phone').value;
+
+            const ok = await sendNotify({
+                contact: { name, phone, date: 'Тест', time: 'Тест' },
+                answers: testAnswers.map(a => ({ question: a.q, answer: a.a })),
+                score: 100
+            });
+
+            if (ok) {
+                tWrap.innerHTML = `
+                    <div style="text-align: center; padding: 40px 0;">
+                        <h3 style="font-size: 32px; font-weight: 800; margin-bottom: 16px;">Успешно!</h3>
+                        <p style="color: var(--text-slate-500); font-weight: 700;">Мы изучим ваши ответы и перезвоним.</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
